@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Silent Signals</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+<nav class="topnav">
+    <div class="logo">🟣 Silent Signals</div>
+
+    <div class="nav-links">
+        <span onclick="openPanel('dashboard')">Dashboard</span>
+        <span onclick="openPanel('messages')">Messages</span>
+        <span onclick="openPanel('alerts')">Alerts</span>
+        <span onclick="openPanel('profile')">Profile</span>
+        <span onclick="openPanel('contacts')">Contacts</span>
+        <span onclick="openPanel('safezones')">Safe Zones</span>
+        <span onclick="openPanel('help')">Help Center</span>
+        <a href="map.html">Live Map</a>
+    </div>
+</nav>
+
+<!-- USER BOX -->
+<div class="user-bubble">
+    <img src="avatar.png" class="avatar">
+    <div>
+        <h4>Maxxy</h4>
+        <small>🟢 Online</small>
+    </div>
+</div>
+
+<!-- MAIN SECTION -->
+<div class="main">
+
+    <h1 class="title">Silent Signals</h1>
+    <p class="subtitle">Tap a color or whisper a message</p>
+
+    <!-- RADAR EYE -->
+    <div class="eye-container">
+        <div class="eye-border">
+            <div class="scan-line"></div>
+        </div>
+    </div>
+
+    <div id="statusBox" class="status-box">Ready</div>
+
+    <!-- SIGNAL BUTTONS -->
+    <div class="buttons">
+        <button class="btn green" onclick="sendSignal('green')">Green<br><small>Safe</small></button>
+        <button class="btn yellow" onclick="sendSignal('yellow')">Yellow<br><small>Warning</small></button>
+        <button class="btn blue" onclick="sendSignal('blue')">Blue<br><small>Info</small></button>
+        <button class="btn purple" onclick="sendSignal('purple')">Purple<br><small>Medium</small></button>
+        <button class="btn orange" onclick="sendSignal('orange')">Orange<br><small>Emergency</small></button>
+    </div>
+
+    <button class="sos-btn" 
+        onmousedown="holdPanic()" 
+        onmouseup="releasePanic()">🚨 Hold to Send SOS</button>
+
+</div>
+
+<!-- Whisper Button -->
+<div class="whisper-orb" onclick="toggleWhisper()">💬</div>
+
+<!-- Whisper Popup -->
+<div id="whisper-popup" class="whisper-popup">
+    <h3>Whispers</h3>
+    <button onclick="sendWhisper('Come here')">Come here</button>
+    <button onclick="sendWhisper('Call me')">Call me</button>
+    <button onclick="sendWhisper('I’m scared')">I’m scared</button>
+    <button onclick="sendWhisper('Check surroundings')">Check surroundings</button>
+    <button onclick="sendWhisper('Send help now')">Send Help</button>
+</div>
+
+<!-- PANELS -->
+<div id="dashboardPanel" class="panel">
+    <button class="close-btn" onclick="closePanels()">✖</button>
+    <h2>📊 Dashboard</h2>
+    <p>Your recent signals:</p>
+    <div id="historyList"></div>
+</div>
+
+<div id="messagesPanel" class="panel">
+    <button class="close-btn" onclick="closePanels()">✖</button>
+    <h2>💬 Messages</h2>
+    <p>No messages yet.</p>
+</div>
+
+<div id="alertsPanel" class="panel">
+    <button class="close-btn" onclick="closePanels()">✖</button>
+    <h2>🚨 Alerts</h2>
+    <p>No alerts active.</p>
+</div>
+
+<div id="profilePanel" class="panel">
+    <button class="close-btn" onclick="closePanels()">✖</button>
+    <h2>👤 Profile</h2>
+    <p>Name: Maxxy<br>Status: Online</p>
+</div>
+
+<div id="contactsPanel" class="panel">
+    <button class="close-btn" onclick="closePanels()">✖</button>
+    <h2>📞 Contacts</h2>
+    <p>No contacts added.</p>
+</div>
+
+<div id="safezonesPanel" class="panel">
+    <button class="close-btn" onclick="closePanels()">✖</button>
+    <h2>🛡 Safe Zones</h2>
+    <p>No safe zones marked.</p>
+</div>
+
+<div id="helpPanel" class="panel">
+    <button class="close-btn" onclick="closePanels()">✖</button>
+    <h2>❓ Help Center</h2>
+    <p>How can we assist you?</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
